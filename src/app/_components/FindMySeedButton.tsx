@@ -14,6 +14,7 @@ export function FindMySeedButton({ onFindSeed, onClearLayout }: FindMySeedButton
   const handleFindSeed = () => {
     // Clear current layout first
     onClearLayout();
+    setSelectedEvent("default");
     // Show the selection popup
     setShowPopup(true);
   };
@@ -25,14 +26,14 @@ export function FindMySeedButton({ onFindSeed, onClearLayout }: FindMySeedButton
       onFindSeed(selectedNightlord, selectedEvent);
       // Reset selections
       setSelectedNightlord("");
-      setSelectedEvent("");
+      setSelectedEvent("default");
     }
   };
 
   const handleCancel = () => {
     setShowPopup(false);
     setSelectedNightlord("");
-    setSelectedEvent("");
+    setSelectedEvent("default");
   };
 
   const nightlordOptions = Object.values(Nightlord);
